@@ -1,99 +1,45 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
-//profil başlık
-function ProfilBaslik({ kullanici }){
+function Isim(){
   return(
-    <div style={{
-      padding:'20px',
-      backgroundColor:'lightblue',
-      color:'white',
-      borderRadius:'12px',
-      marginBottom:'20px'}}>
-        <h1>{kullanici.isim}</h1>
-        <p>{kullanici.bio}</p>
-      </div>
+    <h1 className='selamlama'>
+      Merhaba <span>Tuana Balkan</span>
+    </h1>
   );
 }
 
-//istatistik
-function Istatistik ({etiket,deger}){
+function Sayac(){
+  const[sayi,setSayi]=useState(0);
   return(
-    <div style={{
-      textAlign:'center',
-      padding:'10px'}}>
-        <p><strong>{deger}</strong></p>
-        <p style={{ color:'red'}}>{etiket}</p>
+    <div className='sayac-card'>
+      <p className='sayac-label'>Sayaç</p>
+      <h1 className={`sayac-deger ${sayi>0 ? 'pozitif' : sayi<0 ? 'negatif' : 0}`}>{sayi}</h1>
+      <div className='butonlar'>
+        <button className='btn artir' onClick={()=>setSayi(sayi+1)}>+ Artır</button>
+        <button className='btn azalt' onClick={()=>setSayi(sayi-1)}>- Azalt</button>
+        <button className='btn sifirla' onClick={()=>setSayi(0)}>Sıfırla</button>
+      </div>
     </div>
   );
 }
 
-//istatistik barı
-function IstatistikBari({takipci, takip, gonderi}){
+const AltBilgi=()=>{
   return(
-    <div style={{
-      display:'flex',
-      justifyContent:'space-around',
-      border:'1px solid gray',
-      borderRadius:'8px',
-      padding:'10px',
-      marginBottom:'20px'}}>
-        <Istatistik etiket="Gönderi" deger={gonderi}/>
-        <Istatistik etiket="Takipçi" deger={takipci}/>
-        <Istatistik etiket="Takip" deger={takip}/>
-      </div>
+    <footer className='altbilgi'>
+      <p>2026 - Ön Yüz Yazılım Geliştirme</p>
+    </footer>
   );
 }
 
-//Gönderi Bileşeni
-function Gonderi({icerik, tarih, begeni}){
+function App(){
   return(
-    <div style={{
-      border:'1px solid gray',
-      borderRadius:'8px',
-      padding:'16px',
-      marginBottom:'10px'}}>
-        <p>{icerik}</p>
-        <p style={{color:'blue'}}>
-          {tarih} - {begeni} beğeni</p>
-      </div>
+    <div className='app'>
+      <Isim/>
+      <Sayac/>
+      <AltBilgi/>
+    </div>
   );
 }
 
-//ana bileşen birleştir
-function SosyalMedyaProfili(){
-  const kullanici= {
-    isim:"Efe Çetinkaya",
-    bio:"Yazılım Öğrencisi  React",
-  };
-  const gonderiler=[
-    {id: 1,
-      icerik:"Bugün React Bileşenlerini Öğrendim",
-      tarih: "2 saat önce",
-      begeni:12},
-    {id: 3,
-      icerik:"İlk projemi vite ile oluşturdum",
-      tarih:"3 gün önce",
-      begeni:34},
-  ];
-  return(
-    <div style={{
-      maxWidth:'500px',
-      margin:'0 auto',
-      padding:'20px'}}>
-        <ProfilBaslik kullanici={kullanici}/>
-        <IstatistikBari takipci={1234}
-        takip={567} gonderi={gonderiler.length}/>
-        <h2>Gönderiler</h2>
-        {gonderiler.map(g=> (
-          <Gonderi key={g.id}
-          icerik={g.icerik}
-          tarih={g.tarih}
-          begeni={g.begeni}/>
-        ))}
-      </div>
-  );
-}
-export default SosyalMedyaProfili;
+export default App;

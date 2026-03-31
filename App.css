@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+IE:wght@100..400&display=swap');
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center; 
+}
+
+.selamlama {
+  font-size: 40px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.selamlama span {
+  color: green;
+}
+
+.sayac-card {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+sayac-label {
+  font-size: 24px;
+  color: red;
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.sayac-deger.pozitif {
+  color: green;
+}
+
+.sayac-deger.negatif {
+  color: orange;
+}
+
+.butonlar {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.btn {
+  flex: 1;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 30px;
+  width: 100%;
+}
+
+.btn.artir {
+  color: green;
+  border-color: green;
+  background-color: white;
+}
+
+.btn.azalt {
+  color: orange;
+  border-color: orange;
+  background-color: white;
+}
+
+.bt.sifirla {
+  color: gray;
+  border-color: gray;
+  background-color: white;
+}
+
+.altbilgi {
+  text-align: center;
+  font-size: 12px;
+  color: black;
+  font-weight: bold;
+}
